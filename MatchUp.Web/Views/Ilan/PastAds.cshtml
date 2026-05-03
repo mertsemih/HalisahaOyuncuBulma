@@ -1,0 +1,66 @@
+@model List<Ilan>
+@{
+    ViewData["Title"] = "Geçmiş İlanlar";
+}
+
+<div class="container py-5">
+    <div class="page-header">
+        <h1><i class="fas fa-history"></i> Geçmiş İlanlar</h1>
+        <a asp-action="Search" class="btn btn-hero-primary btn-sm">
+            <i class="fas fa-search"></i> Filtrele
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h3>Henüz geçmiş ilan bulunmuyor.</h3>
+            <p>Süresi dolan maç ilanları burada görüntülenir.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var ilan in Model)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="ilan-card opacity-75">
+                        <div class="ilan-card-header">
+                            <span class="ilan-badge @(ilan.IlanTuru == "Oyuncu Aranıyor" ? "badge-oyuncu" : "badge-takim")">
+                                @ilan.IlanTuru
+                            </span>
+                            @if (ilan.MacTarihi.HasValue)
+                            {
+                                <span class="mac-tarihi">
+                                    <i class="fas fa-calendar-day"></i> @ilan.MacTarihi.Value.ToString("dd.MM.yyyy HH:mm")
+                                </span>
+                            }
+                        </div>
+                        <div class="ilan-card-body">
+                            <h5>@ilan.Baslik</h5>
+                            <div class="ilan-user">
+                                <img src="/Image/GetProfileImage/@ilan.KullaniciId" class="ilan-avatar" alt="Profil"
+                                     onerror="this.src='/images/default-avatar.png'" />
+                                <span>@ilan.Kullanici?.AdSoyad</span>
+                            </div>
+                            <p class="ilan-meta"><i class="fas fa-map-marker-alt"></i> @ilan.Sehir@(ilan.Ilce != null ? ", " + ilan.Ilce : "")</p>
+                            @if (!string.IsNullOrEmpty(ilan.ArananMevki))
+                            {
+                                <p class="ilan-meta"><i class="fas fa-running"></i> Aranan: @ilan.ArananMevki</p>
+                            }
+                            <div class="mt-2">
+                                <span class="badge bg-danger">Süresi Doldu</span>
+                            </div>
+                        </div>
+                        <div class="ilan-card-footer">
+                            <a asp-action="Details" asp-route-id="@ilan.Id" class="btn btn-details">
+                                Detay <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

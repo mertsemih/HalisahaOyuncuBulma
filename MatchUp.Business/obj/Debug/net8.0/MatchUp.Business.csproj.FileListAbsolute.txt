@@ -1,0 +1,17 @@
+C:\Users\semih\webprojehalisaha\MatchUp.Business\bin\Debug\net8.0\MatchUp.Business.deps.json
+C:\Users\semih\webprojehalisaha\MatchUp.Business\bin\Debug\net8.0\MatchUp.Business.dll
+C:\Users\semih\webprojehalisaha\MatchUp.Business\bin\Debug\net8.0\MatchUp.Business.pdb
+C:\Users\semih\webprojehalisaha\MatchUp.Business\bin\Debug\net8.0\MatchUp.Core.dll
+C:\Users\semih\webprojehalisaha\MatchUp.Business\bin\Debug\net8.0\MatchUp.DataAccess.dll
+C:\Users\semih\webprojehalisaha\MatchUp.Business\bin\Debug\net8.0\MatchUp.Core.pdb
+C:\Users\semih\webprojehalisaha\MatchUp.Business\bin\Debug\net8.0\MatchUp.DataAccess.pdb
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\MatchUp.Business.csproj.AssemblyReference.cache
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\MatchUp.Business.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\MatchUp.Business.AssemblyInfoInputs.cache
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\MatchUp.Business.AssemblyInfo.cs
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\MatchUp.Business.csproj.CoreCompileInputs.cache
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\MatchUp..2474C23F.Up2Date
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\MatchUp.Business.dll
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\refint\MatchUp.Business.dll
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\MatchUp.Business.pdb
+C:\Users\semih\webprojehalisaha\MatchUp.Business\obj\Debug\net8.0\ref\MatchUp.Business.dll

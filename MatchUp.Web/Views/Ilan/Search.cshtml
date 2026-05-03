@@ -1,0 +1,101 @@
+@model IlanSearchViewModel
+@{
+    ViewData["Title"] = "Maç / Oyuncu Ara";
+}
+
+<div class="container py-5">
+    <div class="page-header">
+        <h1><i class="fas fa-search"></i> Maç / Oyuncu Ara</h1>
+    </div>
+
+    <!-- Arama Formu -->
+    <div class="search-card">
+        <form method="get" asp-action="Search">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Şehir</label>
+                    <input type="text" name="sehir" value="@Model.Sehir" class="form-control" placeholder="Örn: İstanbul" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">İlçe</label>
+                    <input type="text" name="ilce" value="@Model.Ilce" class="form-control" placeholder="Örn: Kadıköy" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">Mevki</label>
+                    <select name="mevki" class="form-select">
+                        <option value="">Tümü</option>
+                        <option value="Kaleci" selected="@(Model.Mevki == "Kaleci")">Kaleci</option>
+                        <option value="Defans" selected="@(Model.Mevki == "Defans")">Defans</option>
+                        <option value="Orta Saha" selected="@(Model.Mevki == "Orta Saha")">Orta Saha</option>
+                        <option value="Forvet" selected="@(Model.Mevki == "Forvet")">Forvet</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">İlan Türü</label>
+                    <select name="ilanTuru" class="form-select">
+                        <option value="">Tümü</option>
+                        <option value="Oyuncu Aranıyor" selected="@(Model.IlanTuru == "Oyuncu Aranıyor")">Oyuncu Aranıyor</option>
+                        <option value="Takım Aranıyor" selected="@(Model.IlanTuru == "Takım Aranıyor")">Takım Aranıyor</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-submit w-100">
+                        <i class="fas fa-search"></i> Ara
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Sonuçlar -->
+    <div class="mt-4">
+        <h4 class="mb-3">
+            <i class="fas fa-clipboard-list"></i> Sonuçlar
+            <span class="badge bg-secondary">@Model.Sonuclar.Count ilan</span>
+        </h4>
+
+        @if (!Model.Sonuclar.Any())
+        {
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <h3>Arama kriterlerine uygun ilan bulunamadı.</h3>
+                <p>Farklı filtreler deneyebilirsiniz.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var ilan in Model.Sonuclar)
+                {
+                    <div class="col-md-4 col-sm-6">
+                        <div class="ilan-card">
+                            <div class="ilan-card-header">
+                                <span class="ilan-badge @(ilan.IlanTuru == "Oyuncu Aranıyor" ? "badge-oyuncu" : "badge-takim")">
+                                    @ilan.IlanTuru
+                                </span>
+                            </div>
+                            <div class="ilan-card-body">
+                                <h5>@ilan.Baslik</h5>
+                                <div class="ilan-user">
+                                    <img src="/Image/GetProfileImage/@ilan.KullaniciId" class="ilan-avatar" alt="Profil"
+                                         onerror="this.src='/images/default-avatar.png'" />
+                                    <span>@ilan.Kullanici?.AdSoyad</span>
+                                </div>
+                                <p class="ilan-meta"><i class="fas fa-map-marker-alt"></i> @ilan.Sehir@(ilan.Ilce != null ? ", " + ilan.Ilce : "")</p>
+                                @if (!string.IsNullOrEmpty(ilan.ArananMevki))
+                                {
+                                    <p class="ilan-meta"><i class="fas fa-running"></i> Aranan: @ilan.ArananMevki</p>
+                                }
+                            </div>
+                            <div class="ilan-card-footer">
+                                <a asp-controller="Ilan" asp-action="Details" asp-route-id="@ilan.Id" class="btn btn-details">
+                                    Detay <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

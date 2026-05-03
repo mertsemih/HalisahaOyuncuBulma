@@ -1,0 +1,87 @@
+@model IlanCreateViewModel
+@{
+    ViewData["Title"] = "İlan Düzenle";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i class="fas fa-edit auth-logo"></i>
+                    <h2>İlan Düzenle</h2>
+                </div>
+
+                <form asp-action="Edit" asp-route-id="@ViewBag.IlanId" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="form-floating mb-3">
+                        <select asp-for="IlanTuru" class="form-select" id="ilanTuru">
+                            <option value="">Seçiniz</option>
+                            <option value="Oyuncu Aranıyor">Oyuncu Aranıyor</option>
+                            <option value="Takım Aranıyor">Takım Aranıyor</option>
+                        </select>
+                        <label for="ilanTuru">İlan Türü *</label>
+                        <span asp-validation-for="IlanTuru" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Baslik" class="form-control" id="baslik" placeholder="Başlık" />
+                        <label for="baslik">Başlık *</label>
+                        <span asp-validation-for="Baslik" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Aciklama" class="form-label fw-bold">Açıklama</label>
+                        <textarea asp-for="Aciklama" class="form-control" rows="4" placeholder="Maç detaylarını ve iletişim bilgilerinizi yazın..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input asp-for="Sehir" class="form-control" id="sehir" placeholder="Şehir" />
+                                <label for="sehir">Şehir *</label>
+                                <span asp-validation-for="Sehir" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input asp-for="Ilce" class="form-control" id="ilce" placeholder="İlçe" />
+                                <label for="ilce">İlçe</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <select asp-for="ArananMevki" class="form-select" id="arananMevki">
+                                    <option value="">Farketmez</option>
+                                    <option value="Kaleci">Kaleci</option>
+                                    <option value="Defans">Defans</option>
+                                    <option value="Orta Saha">Orta Saha</option>
+                                    <option value="Forvet">Forvet</option>
+                                </select>
+                                <label for="arananMevki">Aranan Mevki</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input asp-for="MacTarihi" class="form-control" type="datetime-local" id="macTarihi" min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                                <label for="macTarihi">Maç Tarihi</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-submit flex-grow-1">
+                            <i class="fas fa-save"></i> Güncelle
+                        </button>
+                        <a asp-action="MyIlanlar" class="btn btn-outline-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

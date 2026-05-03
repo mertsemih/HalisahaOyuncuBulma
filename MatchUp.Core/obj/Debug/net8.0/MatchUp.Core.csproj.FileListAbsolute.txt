@@ -1,0 +1,11 @@
+C:\Users\semih\webprojehalisaha\MatchUp.Core\bin\Debug\net8.0\MatchUp.Core.deps.json
+C:\Users\semih\webprojehalisaha\MatchUp.Core\bin\Debug\net8.0\MatchUp.Core.dll
+C:\Users\semih\webprojehalisaha\MatchUp.Core\bin\Debug\net8.0\MatchUp.Core.pdb
+C:\Users\semih\webprojehalisaha\MatchUp.Core\obj\Debug\net8.0\MatchUp.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\semih\webprojehalisaha\MatchUp.Core\obj\Debug\net8.0\MatchUp.Core.AssemblyInfoInputs.cache
+C:\Users\semih\webprojehalisaha\MatchUp.Core\obj\Debug\net8.0\MatchUp.Core.AssemblyInfo.cs
+C:\Users\semih\webprojehalisaha\MatchUp.Core\obj\Debug\net8.0\MatchUp.Core.csproj.CoreCompileInputs.cache
+C:\Users\semih\webprojehalisaha\MatchUp.Core\obj\Debug\net8.0\MatchUp.Core.dll
+C:\Users\semih\webprojehalisaha\MatchUp.Core\obj\Debug\net8.0\refint\MatchUp.Core.dll
+C:\Users\semih\webprojehalisaha\MatchUp.Core\obj\Debug\net8.0\MatchUp.Core.pdb
+C:\Users\semih\webprojehalisaha\MatchUp.Core\obj\Debug\net8.0\ref\MatchUp.Core.dll

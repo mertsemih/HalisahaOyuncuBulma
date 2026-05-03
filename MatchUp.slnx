@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MatchUp.Business/MatchUp.Business.csproj" />
+  <Project Path="MatchUp.Core/MatchUp.Core.csproj" />
+  <Project Path="MatchUp.DataAccess/MatchUp.DataAccess.csproj" />
+  <Project Path="MatchUp.Web/MatchUp.Web.csproj" />
+</Solution>

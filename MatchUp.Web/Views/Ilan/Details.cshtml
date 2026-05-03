@@ -1,0 +1,99 @@
+@model Ilan
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="detail-card">
+                <div class="detail-header">
+                    <span class="ilan-badge @(Model.IlanTuru == "Oyuncu Aranıyor" ? "badge-oyuncu" : "badge-takim") badge-lg">
+                        @Model.IlanTuru
+                    </span>
+                    <h2>@Model.Baslik</h2>
+                    <p class="detail-date"><i class="fas fa-calendar"></i> @Model.IlanTarihi.ToString("dd MMMM yyyy, HH:mm")</p>
+                </div>
+
+                <div class="detail-body">
+                    <!-- İlan Sahibi -->
+                    <div class="detail-owner">
+                        <img src="/Image/GetProfileImage/@Model.KullaniciId" class="detail-avatar" alt="Profil"
+                             onerror="this.src='/images/default-avatar.png'" />
+                        <div>
+                            <strong>@Model.Kullanici?.AdSoyad</strong>
+                            <p class="text-white mb-0">@@@Model.Kullanici?.KullaniciAdi</p>
+                        </div>
+                    </div>
+
+                    <!-- Detay Bilgileri -->
+                    <div class="detail-info-grid">
+                        <div class="detail-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Konum</strong>
+                                <p>@Model.Sehir@(Model.Ilce != null ? ", " + Model.Ilce : "")</p>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.ArananMevki))
+                        {
+                            <div class="detail-info-item">
+                                <i class="fas fa-running"></i>
+                                <div>
+                                    <strong>Aranan Mevki</strong>
+                                    <p>@Model.ArananMevki</p>
+                                </div>
+                            </div>
+                        }
+                        @if (Model.MacTarihi.HasValue)
+                        {
+                            <div class="detail-info-item">
+                                <i class="fas fa-calendar-day"></i>
+                                <div>
+                                    <strong>Maç Tarihi</strong>
+                                    <p>@Model.MacTarihi.Value.ToString("dd MMMM yyyy, HH:mm")</p>
+                                </div>
+                            </div>
+                        }
+                        <div class="detail-info-item">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Durum</strong>
+                                <p><span class="badge @(Model.AktifMi ? "bg-success" : "bg-danger")">@(Model.AktifMi ? "Aktif" : "Pasif")</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Aciklama))
+                    {
+                        <div class="detail-description">
+                            <h5><i class="fas fa-align-left"></i> Açıklama</h5>
+                            <p>@Model.Aciklama</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="detail-footer">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Geri
+                    </a>
+                    @if (Context.Session.GetInt32("KullaniciId") == Model.KullaniciId)
+                    {
+                        <div class="d-flex gap-2">
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Düzenle
+                            </a>
+                            <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                                  onsubmit="return confirm('Bu ilanı pasife almak istediğinize emin misiniz?')">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash"></i> Sil
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,81 @@
+@model List<Ilan>
+@{
+    ViewData["Title"] = "İlanlarım";
+}
+
+<div class="container py-5">
+    <div class="page-header">
+        <h1><i class="fas fa-clipboard-list"></i> İlanlarım</h1>
+        <a asp-action="Create" class="btn btn-hero-primary btn-sm">
+            <i class="fas fa-plus"></i> Yeni İlan
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-clipboard"></i>
+            <h3>Henüz ilanınız yok.</h3>
+            <a asp-action="Create" class="btn btn-hero-primary">
+                <i class="fas fa-plus"></i> İlk İlanını Oluştur
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var ilan in Model)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="ilan-card @(!ilan.AktifMi ? "opacity-50" : "")">
+                        <div class="ilan-card-header">
+                            <span class="ilan-badge @(ilan.IlanTuru == "Oyuncu Aranıyor" ? "badge-oyuncu" : "badge-takim")">
+                                @ilan.IlanTuru
+                            </span>
+                            @if (ilan.MacTarihi.HasValue)
+                            {
+                                <span class="mac-tarihi">
+                                    <i class="fas fa-calendar-day"></i> @ilan.MacTarihi.Value.ToString("dd.MM.yyyy HH:mm")
+                                </span>
+                            }
+                        </div>
+                        <div class="ilan-card-body">
+                            <h5>@ilan.Baslik</h5>
+                            <p class="ilan-meta mt-2"><i class="fas fa-map-marker-alt"></i> @ilan.Sehir@(ilan.Ilce != null ? ", " + ilan.Ilce : "")</p>
+                            @if (!string.IsNullOrEmpty(ilan.ArananMevki))
+                            {
+                                <p class="ilan-meta"><i class="fas fa-running"></i> Aranan: @ilan.ArananMevki</p>
+                            }
+                            <div class="mt-2">
+                                <span class="badge @(ilan.AktifMi ? "bg-success" : "bg-secondary")">
+                                    @(ilan.AktifMi ? "Aktif" : "Pasif")
+                                </span>
+                            </div>
+                        </div>
+                        <div class="ilan-card-footer d-flex justify-content-between align-items-center">
+                            <a asp-action="Details" asp-route-id="@ilan.Id" class="btn btn-details btn-sm" style="width: auto; margin-top: 0;">
+                                <i class="fas fa-eye"></i> Detay
+                            </a>
+                            
+                            @if (ilan.AktifMi)
+                            {
+                                <div class="btn-group btn-group-sm">
+                                    <a asp-action="Edit" asp-route-id="@ilan.Id" class="btn btn-outline-warning" title="Düzenle">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form asp-action="Delete" asp-route-id="@ilan.Id" method="post" style="display:inline;"
+                                          onsubmit="return confirm('Bu ilanı pasife almak istediğinize emin misiniz?')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger" style="border-top-left-radius: 0; border-bottom-left-radius: 0;" title="Sil">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

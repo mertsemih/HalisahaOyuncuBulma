@@ -1,0 +1,99 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var sonIlanlar = ViewBag.SonIlanlar as List<Ilan> ?? new List<Ilan>();
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <h1 class="hero-title">
+            <i class="fas fa-futbol hero-icon"></i>
+            Halı Saha Maçına<br />
+            <span class="hero-accent">Takım ve Oyuncu Bul!</span>
+        </h1>
+        <p class="hero-subtitle">
+            Eksik oyuncusu olan takımlar ve takım arayan oyuncular için buluşma noktası.
+        </p>
+        <div class="hero-buttons">
+            <a asp-controller="Ilan" asp-action="Search" asp-route-ilanTuru="Oyuncu Aranıyor" class="btn btn-hero-primary">
+                <i class="fas fa-users"></i> Oyuncu Ara
+            </a>
+            <a asp-controller="Ilan" asp-action="Search" asp-route-ilanTuru="Takım Aranıyor" class="btn btn-hero-secondary">
+                <i class="fas fa-shield-alt"></i> Takım Ara
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- İstatistik Kartları -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Aktif İlanlar</h3>
+                    <p class="stat-number">@sonIlanlar.Count+</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Şehirler</h3>
+                    <p class="stat-number">81</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Kolay Eşleşme</h3>
+                    <p class="stat-number">Hızlı</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Son İlanlar -->
+@if (sonIlanlar.Any())
+{
+    <section class="latest-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-clock"></i> Son İlanlar</h2>
+            <div class="row g-4">
+                @foreach (var ilan in sonIlanlar)
+                {
+                    <div class="col-md-4">
+                        <div class="ilan-card">
+                            <div class="ilan-card-header">
+                                <span class="ilan-badge @(ilan.IlanTuru == "Oyuncu Aranıyor" ? "badge-oyuncu" : "badge-takim")">
+                                    @ilan.IlanTuru
+                                </span>
+                            </div>
+                            <div class="ilan-card-body">
+                                <h5>@ilan.Baslik</h5>
+                                <p class="ilan-meta">
+                                    <i class="fas fa-map-marker-alt"></i> @ilan.Sehir @(ilan.Ilce != null ? ", " + ilan.Ilce : "")
+                                </p>
+                                @if (!string.IsNullOrEmpty(ilan.ArananMevki))
+                                {
+                                    <p class="ilan-meta"><i class="fas fa-running"></i> @ilan.ArananMevki</p>
+                                }
+                                <p class="ilan-date"><i class="fas fa-calendar"></i> @ilan.IlanTarihi.ToString("dd.MM.yyyy")</p>
+                            </div>
+                            <div class="ilan-card-footer">
+                                <a asp-controller="Ilan" asp-action="Details" asp-route-id="@ilan.Id" class="btn btn-details">
+                                    Detay Gör <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="text-center mt-4">
+                <a asp-controller="Ilan" asp-action="Index" class="btn btn-outline-all">Tüm İlanları Gör</a>
+            </div>
+        </div>
+    </section>
+}

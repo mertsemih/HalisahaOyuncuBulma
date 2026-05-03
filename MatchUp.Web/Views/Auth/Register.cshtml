@@ -1,0 +1,111 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="auth-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-plus auth-logo"></i>
+                        <h2>Kayıt Ol</h2>
+                        <p>MatchUp'a katıl, takımını bul!</p>
+                    </div>
+                    <form asp-action="Register" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="AdSoyad" class="form-control" id="adSoyad" placeholder="Ad Soyad" />
+                                    <label for="adSoyad">Ad Soyad</label>
+                                    <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="KullaniciAdi" class="form-control" id="kullaniciAdi" placeholder="Kullanıcı Adı" />
+                                    <label for="kullaniciAdi">Kullanıcı Adı</label>
+                                    <span asp-validation-for="KullaniciAdi" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Sifre" class="form-control" id="sifre" placeholder="Şifre" type="password" />
+                                    <label for="sifre">Şifre</label>
+                                    <span asp-validation-for="Sifre" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="SifreTekrar" class="form-control" id="sifreTekrar" placeholder="Şifre Tekrar" type="password" />
+                                    <label for="sifreTekrar">Şifre Tekrar</label>
+                                    <span asp-validation-for="SifreTekrar" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <select asp-for="Mevki" class="form-select" id="mevki">
+                                        <option value="">Seçiniz</option>
+                                        <option value="Kaleci">Kaleci</option>
+                                        <option value="Defans">Defans</option>
+                                        <option value="Orta Saha">Orta Saha</option>
+                                        <option value="Forvet">Forvet</option>
+                                    </select>
+                                    <label for="mevki">Mevki</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Sehir" class="form-control" id="sehir" placeholder="Şehir" />
+                                    <label for="sehir">Şehir</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProfilResmi" class="form-label fw-bold">
+                                <i class="fas fa-camera"></i> Profil Resmi
+                            </label>
+                            <input asp-for="ProfilResmi" class="form-control" type="file" accept="image/*" id="profilResmiInput" />
+                            <div class="mt-2 text-center" id="resimOnizleme" style="display:none;">
+                                <img id="onizlemeImg" class="img-preview" alt="Önizleme" />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit w-100">
+                            <i class="fas fa-user-plus"></i> Kayıt Ol
+                        </button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Zaten hesabın var mı? <a asp-controller="Auth" asp-action="Login">Giriş Yap</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Resim önizleme
+    document.getElementById('profilResmiInput').addEventListener('change', function(e) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('onizlemeImg').src = e.target.result;
+            document.getElementById('resimOnizleme').style.display = 'block';
+        }
+        if (this.files[0]) reader.readAsDataURL(this.files[0]);
+    });
+</script>
+}

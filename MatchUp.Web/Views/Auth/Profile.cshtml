@@ -1,0 +1,36 @@
+@model Kullanici
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img src="/Image/GetProfileImage/@Model.Id" class="profile-avatar" alt="Profil"
+                         onerror="this.src='/images/default-avatar.png'" />
+                    <h3>@Model.AdSoyad</h3>
+                    <p class="text-white">@@@Model.KullaniciAdi</p>
+                </div>
+                <div class="profile-body">
+                    <div class="profile-info">
+                        <i class="fas fa-running"></i>
+                        <span><strong>Mevki:</strong> @(Model.Mevki ?? "Belirtilmemiş")</span>
+                    </div>
+                    <div class="profile-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>Şehir:</strong> @(Model.Sehir ?? "Belirtilmemiş")</span>
+                    </div>
+                    <div class="profile-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span><strong>Kayıt Tarihi:</strong> @Model.KayitTarihi.ToString("dd.MM.yyyy")</span>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <a asp-controller="Auth" asp-action="EditProfile" class="btn btn-outline-light w-100"><i class="fas fa-user-edit"></i> Profili Düzenle</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
